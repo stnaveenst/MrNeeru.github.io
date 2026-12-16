@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manufacturers Information</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="calc">
+  <div class="top">
+    <div>
+      <h1>Manufacturers Information</h1>
+      <p class="sub">Find the manufacturers information for Mr. Neeru</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="filter">
+      <div class="field">
+        <label for="code">Filter by code</label>
+        <input id="code" type="text" maxlength="3" placeholder="e.g. GA" autocomplete="off">
+      </div>
+      <p class="count" id="count"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-scroll">
+      <table class="mfg-table">
+        <thead>
+          <tr><th>Code</th><th>Name</th><th>Address</th><th>FSSAI Lic No</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+// Add more manufacturers here (code is a 2 or 3 letter code)
+var MANUFACTURERS=[
+  {code:"GA",name:"Gagan Aqua Industries",address:"Sy. No. 234/3, Avaragere Vill, Jayanagar, 'B' Block, Nittuvalli Po, Davangere - 577 004.",lic:"11223313000015"}
+];
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+function render(){
+  var q=document.getElementById("code").value.trim().toUpperCase();
+  var list=MANUFACTURERS.filter(function(m){return !q||m.code.toUpperCase().indexOf(q)===0});
+  var html=list.map(function(m){
+    return '<tr><td><span class="tag">'+esc(m.code)+'</span></td><td class="name">'+esc(m.name)+'</td><td>'+esc(m.address)+'</td><td class="lic">'+esc(m.lic)+'</td></tr>';
+  }).join("");
+  if(!list.length)html='<tr><td class="empty" colspan="4">No manufacturers found for this code.</td></tr>';
+  document.getElementById("rows").innerHTML=html;
+  document.getElementById("count").textContent="Showing "+list.length+" of "+MANUFACTURERS.length;
+}
+document.getElementById("code").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
